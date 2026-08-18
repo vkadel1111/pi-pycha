@@ -24,6 +24,8 @@ dependencies {
         bundledPlugins(
             providers.gradleProperty("platformBundledPlugins").map { it.split(',').map(String::trim) },
         )
+        // Required by the instrumentCode task, which post-processes the compiled classes.
+        instrumentationTools()
         testFramework(TestFrameworkType.Platform)
     }
     testImplementation("junit:junit:4.13.2")
