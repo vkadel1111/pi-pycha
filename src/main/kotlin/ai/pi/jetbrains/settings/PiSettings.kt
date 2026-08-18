@@ -30,6 +30,17 @@ class PiSettingsState : BaseState() {
     var explainPrompt: String? by string(DEFAULT_EXPLAIN_PROMPT)
     var fixPrompt: String? by string(DEFAULT_FIX_PROMPT)
 
+    /**
+     * Replaces the environment in one go. Callers outside the state cannot bump the modification
+     * count themselves — it is protected on [BaseState] — so the mutation lives here.
+     */
+    fun replaceEnvironment(values: Map<String, String>) {
+        if (environment == values) return
+        environment.clear()
+        environment.putAll(values)
+        incrementModificationCount()
+    }
+
     companion object {
         const val DEFAULT_EXPLAIN_PROMPT: String = "Explain {reference}"
         const val DEFAULT_FIX_PROMPT: String = "Review {reference} and fix any problems you find"

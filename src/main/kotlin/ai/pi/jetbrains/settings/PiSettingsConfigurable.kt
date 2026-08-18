@@ -49,11 +49,7 @@ class PiSettingsConfigurable : BoundSearchableConfigurable(
                     .align(AlignX.FILL)
                     .onReset { field.envs = settings.environment }
                     .onIsModified { field.envs != settings.environment }
-                    .onApply {
-                        settings.environment.clear()
-                        settings.environment.putAll(field.envs)
-                        settings.incrementModificationCount()
-                    }
+                    .onApply { settings.replaceEnvironment(field.envs) }
             }.layout(RowLayout.LABEL_ALIGNED)
         }
 
