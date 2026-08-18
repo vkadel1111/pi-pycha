@@ -27,6 +27,8 @@ dependencies {
         )
         // Required by the instrumentCode task, which post-processes the compiled classes.
         instrumentationTools()
+        // The IntelliJ Plugin Verifier CLI used by the verifyPlugin task.
+        pluginVerifier()
         testFramework(TestFrameworkType.Platform)
     }
     testImplementation("junit:junit:4.13.2")
