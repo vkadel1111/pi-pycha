@@ -1,0 +1,5 @@
+<idea-plugin>
+    <!-- Declaring the optional dependency on org.jetbrains.plugins.terminal is what puts the
+         terminal plugin's classes on this plugin's classloader, so TerminalPiRunner can link
+         against them. No additional extensions are needed here. -->
+</idea-plugin>

@@ -1,0 +1,91 @@
+<idea-plugin>
+    <id>ai.pi.jetbrains</id>
+    <name>Pi AI Agent</name>
+    <vendor>Pi</vendor>
+
+    <description><![CDATA[
+        Run the <b>Pi</b> AI coding agent inside PyCharm and other JetBrains IDEs.
+        <ul>
+            <li>A dedicated <b>Pi</b> tool window that hosts an interactive Pi CLI session.</li>
+            <li>Send the current file or selection to Pi as an <code>@file#L10-20</code> reference.</li>
+            <li>One-shot actions to explain or fix the selected code.</li>
+            <li>Pi sees what you see: the IDE keeps a context file with the active file,
+                selection and open editors, and points the CLI at it.</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <!-- The built-in terminal hosts the interactive session. When it is missing or
+         disabled the plugin falls back to a console-based session. -->
+    <depends optional="true" config-file="pi-terminal.xml">org.jetbrains.plugins.terminal</depends>
+
+    <resource-bundle>messages.PiBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Pi"
+                    anchor="right"
+                    icon="ai.pi.jetbrains.PiIcons.ToolWindow"
+                    factoryClass="ai.pi.jetbrains.toolwindow.PiToolWindowFactory"/>
+
+        <applicationService serviceImplementation="ai.pi.jetbrains.settings.PiSettings"/>
+        <applicationConfigurable parentId="tools"
+                                 id="ai.pi.jetbrains.settings"
+                                 key="settings.display.name"
+                                 instance="ai.pi.jetbrains.settings.PiSettingsConfigurable"/>
+
+        <postStartupActivity implementation="ai.pi.jetbrains.ide.PiIdeContextStartupActivity"/>
+
+        <notificationGroup id="Pi" displayType="BALLOON" key="notification.group.name"/>
+    </extensions>
+
+    <actions>
+        <action id="Pi.OpenToolWindow"
+                class="ai.pi.jetbrains.actions.OpenPiAction"
+                icon="ai.pi.jetbrains.PiIcons.Action">
+            <keyboard-shortcut keymap="$default" first-keystroke="control alt shift P"/>
+            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta alt shift P"/>
+        </action>
+
+        <action id="Pi.SendSelection" class="ai.pi.jetbrains.actions.SendSelectionToPiAction">
+            <keyboard-shortcut keymap="$default" first-keystroke="control alt shift S"/>
+            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta alt shift S"/>
+        </action>
+
+        <action id="Pi.AskAboutSelection" class="ai.pi.jetbrains.actions.AskPiAction"/>
+        <action id="Pi.Explain" class="ai.pi.jetbrains.actions.ExplainWithPiAction"/>
+        <action id="Pi.Fix" class="ai.pi.jetbrains.actions.FixWithPiAction"/>
+        <action id="Pi.AddFilesToContext" class="ai.pi.jetbrains.actions.AddFilesToPiContextAction"/>
+        <action id="Pi.RestartSession" class="ai.pi.jetbrains.actions.RestartPiSessionAction"
+                icon="AllIcons.Actions.Restart"/>
+        <action id="Pi.StopSession" class="ai.pi.jetbrains.actions.StopPiSessionAction"
+                icon="AllIcons.Actions.Suspend"/>
+        <action id="Pi.OpenSettings" class="ai.pi.jetbrains.actions.OpenPiSettingsAction"
+                icon="AllIcons.General.Settings"/>
+
+        <group id="Pi.EditorPopupGroup" popup="true" text="Pi" icon="ai.pi.jetbrains.PiIcons.Action">
+            <reference ref="Pi.SendSelection"/>
+            <reference ref="Pi.AskAboutSelection"/>
+            <reference ref="Pi.Explain"/>
+            <reference ref="Pi.Fix"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </group>
+
+        <group id="Pi.ProjectViewPopupGroup" popup="false">
+            <reference ref="Pi.AddFilesToContext"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorTabPopupMenu" anchor="last"/>
+        </group>
+
+        <group id="Pi.ToolsMenuGroup" popup="true" text="Pi" icon="ai.pi.jetbrains.PiIcons.Action">
+            <reference ref="Pi.OpenToolWindow"/>
+            <reference ref="Pi.SendSelection"/>
+            <reference ref="Pi.AskAboutSelection"/>
+            <separator/>
+            <reference ref="Pi.RestartSession"/>
+            <reference ref="Pi.StopSession"/>
+            <separator/>
+            <reference ref="Pi.OpenSettings"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </group>
+    </actions>
+</idea-plugin>
