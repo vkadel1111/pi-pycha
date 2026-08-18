@@ -34,6 +34,10 @@ kotlin {
 }
 
 intellijPlatform {
+    // Indexing settings into searchable options launches a headless IDE, which hangs on CI runners
+    // without a display. The plugin has a single settings page, so the index is not worth it.
+    buildSearchableOptions = false
+
     pluginConfiguration {
         name = providers.gradleProperty("pluginName")
         version = providers.gradleProperty("pluginVersion")

@@ -101,11 +101,13 @@ class PiSessionService(private val project: Project) : Disposable {
             Disposer.register(this, created)
             // The process can exit on its own (`/exit`, a crash); the toolbar has to notice.
             created.onTerminated = { if (runner === created) publishSessionChanged() }
-            created.start()
+            // Published before the process starts, so an immediate exit still finds it installed.
             runner = created
+            created.start()
             publishSessionChanged()
             created
         } catch (e: Throwable) {
+            stop()
             LOG.warn("Cannot start the Pi session", e)
             PiNotifier.error(
                 project,
