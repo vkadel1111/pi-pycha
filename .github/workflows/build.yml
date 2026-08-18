@@ -2,11 +2,11 @@ name: Build
 
 on:
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
-# A push to a PR branch triggers both the push and pull_request events; keep only the newest.
+# Branch pushes are covered by the pull_request event; building both would double every run.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
